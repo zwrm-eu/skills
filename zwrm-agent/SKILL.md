@@ -117,6 +117,7 @@ zwrm agent chat — Share a chat with the organization or chosen members, or tak
 zwrm agent chat account <agent> <chat> <connection> <speaker|owner|agent> — Choose whose account a shared chat's calls to a connection use
 
 zwrm agent chat share <agent> <chat> — Share a chat (its key or workspace id) with the organization, or with chosen members
+      --knowledge      Let the shared chat search your own private and chosen-members knowledge bases
       --memories       Bring your own memories into the shared chat
       --skills         Bring your own skills into the shared chat
       --with strings   Share with only these members (email or user id), instead of the whole organization
