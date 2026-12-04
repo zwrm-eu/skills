@@ -186,6 +186,17 @@ zwrm agent files ls <instance> [path] — List a workspace directory
 zwrm agent files rm <instance> <path> — Remove a workspace file
   -r, --recursive   Remove a directory and its contents
 
+zwrm agent instructions — See how an agent's instructions changed, and bring an earlier version back
+
+zwrm agent instructions diff <agent> <version> — Show what a version changed
+      --from int   Version to compare with (default: the one before)
+
+zwrm agent instructions history <agent> — List the versions, newest first
+
+zwrm agent instructions restore <agent> <version> — Use an earlier version's text again, as a new version
+
+zwrm agent instructions show <agent> <version> — Print one version
+
 zwrm agent list — List agents across all organizations
 
 zwrm agent logs [instance] — Show activity logs for an agent
