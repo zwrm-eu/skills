@@ -148,11 +148,12 @@ zwrm agent create [handle] — Create an agent definition without booting a VM
       --avatar string            Bird avatar: zwrm, woodpecker, eagle, owl, toucan, cardinal, hummingbird, duck, parrot, heron (default: one the client picks)
       --locale string            With --preset: language of the instructions and routines, en or de (default en)
       --name string              Display name people see, up to 40 characters (default: the handle, or the preset's name)
+      --no-computer              Give its chats no computer (zwrm runtime only): they start at once, but have no shell, terminal or browser, and read files but make none except images. Applies to new chats, runs and routines
       --preset string            Start from a preset (see 'zwrm agent presets'), e.g. finance
       --routines strings         With --preset: routine ids to schedule (default the preset's default routines; pass "" for none)
       --runtime string           Agent runtime: zwrm, claude, or codex (with --preset, replaces the preset's)
       --size string              VM size preset (default: performance-2x, or shared-cpu-4x on plans limited to shared sizes such as trials)
-      --template string          Agent template (registry ID or github.com/user/repo)
+      --template string          Agent template (name, ID or github.com/user/repo)
       --timezone string          With --preset: IANA time zone the routines' times are in (default Europe/Berlin)
 
 zwrm agent delete [instance] — Delete an agent entirely (VM, volume, and record)
@@ -305,12 +306,20 @@ zwrm agent update <instance-or-id> — Update an agent's name, avatar, runtime a
       --max-runs-per-day int     Daily run cap (0 = unlimited)
       --model string             Default model (runtime-specific: opus/sonnet/haiku/fable for claude, auto [the zwrm default] or a catalog alias for zwrm, catalog aliases for codex)
       --name string              Display name people see, up to 40 characters; "" clears it (the handle shows)
+      --no-computer              Give its chats no computer (zwrm runtime only): they start at once, but have no shell, terminal or browser, and read files but make none except images. Applies to new chats, runs and routines; --no-computer=false gives it back
       --reviewed                 Mark an agent another agent made as reviewed, so other agents may ask it for tasks
       --role string              Role other agents read before asking this one for a task, e.g. "Finance agent" (up to 60 characters; "" clears it)
       --runtime string           Switch the agent's runtime: zwrm, claude, or codex. Ends every chat session and terminal on it, stops its VMs and cancels its runs in progress
       --size string              VM size preset (e.g. performance-2x)
       --workspace-ttl duration   Keyed-workspace TTL, e.g. 168h (default 7 days; 0 = never expire)
       --yes                      With --runtime, switch without asking
+
+zwrm agent visitors <agent> — Show or set whether people outside your organization can talk to an agent
+      --close                Close it: conversations going on end
+      --daily-budget float   What the agent may spend a day in USD, for visitors and your own chats together
+      --keep duration        How long after it was last used a visitor's conversation is deleted, in whole hours, e.g. 48h (default 7 days, at most 90)
+      --open                 Open the agent to visitors
+      --tools strings        The only tools the agent has (comma-separated; replaces the list)
 
 zwrm schedules — Manage scheduled agent runs (cron → agent runs)
 
