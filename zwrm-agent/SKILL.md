@@ -116,11 +116,12 @@ zwrm agent chat — Share a chat with the organization or chosen members, or tak
 
 zwrm agent chat account <agent> <chat> <connection> <speaker|owner|agent> — Choose whose account a shared chat's calls to a connection use
 
-zwrm agent chat share <agent> <chat> — Share a chat (its key or workspace id) with the organization, or with chosen members
-      --knowledge      Let the shared chat search your own private and chosen-members knowledge bases
-      --memories       Bring your own memories into the shared chat
-      --skills         Bring your own skills into the shared chat
-      --with strings   Share with only these members (email or user id), instead of the whole organization
+zwrm agent chat share <agent> <chat> — Share a chat (its key or workspace id) with the organization, or with chosen members or groups
+      --group stringArray   Share with whoever is in this group (name or id; repeatable), instead of the whole organization
+      --knowledge           Let the shared chat search your own private and chosen-members knowledge bases
+      --memories            Bring your own memories into the shared chat
+      --skills              Bring your own skills into the shared chat
+      --with strings        Share with only these members (email or user id), instead of the whole organization
 
 zwrm agent chat sign-ins <agent> <chat> <on|off> — Let a shared chat use your own sign-ins during your turns
 
@@ -297,7 +298,7 @@ zwrm agent tools set <agent> <integration> — Set what an agent may use of an i
 zwrm agent unshare <agent> — Take a shared agent back private
 
 zwrm agent update <instance-or-id> — Update an agent's name, avatar, runtime and defaults (size, model, effort, instructions, budget, TTL, scopes)
-      --allowed-scopes strings   Boot-token capabilities (comma-separated resource:action, e.g. apps:read,deploy,secrets:read,secrets:write,postgres:read,postgres:write,postgres:connect,volumes:read,volumes:write,routes:write,logs:read,skills:read,skills:write,memories:read,memories:write,schedules:read,schedules:write,agents:read,agents:write,triggers:read,triggers:write,tasks:read,tasks:write,mcp:read,mcp:write,connectors:read,connectors:write,sessions:shell,ssh,scale,destroy,identity); empty resets to default, which excludes the opt-in sessions:shell, postgres:connect and destroy
+      --allowed-scopes strings   Boot-token capabilities (comma-separated resource:action, e.g. apps:read,deploy,secrets:read,secrets:write,postgres:read,postgres:write,postgres:connect,volumes:read,volumes:write,routes:write,logs:read,skills:read,skills:write,memories:read,memories:write,schedules:read,schedules:write,agents:read,agents:write,triggers:read,triggers:write,tasks:read,tasks:write,mcp:read,mcp:write,connectors:read,connectors:write,sessions:shell,ssh,scale,destroy,identity,embeddings,knowledge:read,knowledge:write); empty resets to default, which excludes the opt-in sessions:shell, postgres:connect, destroy, embeddings, knowledge:read and knowledge:write
       --avatar string            Bird avatar: zwrm, woodpecker, eagle, owl, toucan, cardinal, hummingbird, duck, parrot, heron; "" lets the client pick
       --daily-budget float       Daily spend cap in USD (0 = unlimited)
       --description string       What to ask this agent for, read by other agents (up to 400 characters; "" clears it)
@@ -420,7 +421,9 @@ zwrm skills delete <skill> — Delete a skill (removes it from agents and live w
 
 zwrm skills list — List the skill library
 
-zwrm skills share <skill> — Share a skill with the organization: every member and agent can use it
+zwrm skills share <skill> — Share a skill with the organization, or with chosen members or groups
+      --group stringArray   Share with whoever is in this group (name or id; repeatable), instead of the whole organization
+      --with strings        Share with only these members (email or user id), instead of the whole organization
 
 zwrm skills unshare <skill> — Take a shared skill back: only you can use it again
 
