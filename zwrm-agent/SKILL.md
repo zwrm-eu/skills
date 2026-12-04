@@ -112,9 +112,13 @@ zwrm agent budget [instance] — Show or set an agent's daily spend/run caps
       --daily-usd float   Daily spend cap in USD (0 = unlimited)
       --max-runs int      Daily run-count cap (0 = unlimited)
 
-zwrm agent chat — Share a chat with the organization or chosen members, or take it back
+zwrm agent chat — Share a chat with the organization or chosen members, take it back, or export it
 
 zwrm agent chat account <agent> <chat> <connection> <speaker|owner|agent> — Choose whose account a shared chat's calls to a connection use
+
+zwrm agent chat export <agent> <chat>... — Save chats as Markdown or JSON, several as a zip
+      --format string   md or json (default "md")
+  -o, --output string   file to write, - for the terminal (default: the chat's name)
 
 zwrm agent chat share <agent> <chat> — Share a chat (its key or workspace id) with the organization, or with chosen members or groups
       --group stringArray   Share with whoever is in this group (name or id; repeatable), instead of the whole organization
