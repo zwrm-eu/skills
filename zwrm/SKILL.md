@@ -10,7 +10,7 @@ allowed-tools:
 
 Deploy and manage lightweight Firecracker microVMs: apps, managed Postgres, persistent volumes, secrets, coding agents, and an MCP gateway — all through one CLI.
 
-Generated from zwrm `v0.42.9`. `zwrm <command> --help` is always authoritative.
+Generated from zwrm `v0.42.10`. `zwrm <command> --help` is always authoritative.
 
 ## Prerequisites
 
@@ -39,39 +39,40 @@ If not installed or not logged in, see [rules/install.md](rules/install.md). For
 ## Command map
 
 ```text
-zwrm admin      Admin operations for the control plane
-zwrm agent      Manage agents and their workspaces
-zwrm apps       Who can open your apps
-zwrm audit      Check an exported audit log
-zwrm auth       Manage authentication
-zwrm credits    Prepaid credits: balance, history, usage
-zwrm deploy     Deploy an application
-zwrm destroy    Destroy machines or entire application
-zwrm files      Hand files to connector tools, and save files they return
-zwrm host       Manage hosts in the cluster
-zwrm init       Initialize a new zwrm.toml configuration
-zwrm keys       Manage your own keys and subscriptions
-zwrm logs       View VM console logs
-zwrm mcp        Run an MCP server exposing autonomous agent runs (stdio)
-zwrm org        Manage organizations and org resources
-zwrm postgres   Manage PostgreSQL databases
-zwrm privacy    Find, export or erase what an organization holds about one person (org owners and admins)
-zwrm routes     Manage application routes
-zwrm safety     Pause and resume agents, connectors, members and tokens (org owners and admins)
-zwrm scale      Scale application to desired number of machines
-zwrm schedules  Manage scheduled agent runs (cron → agent runs)
-zwrm secrets    Manage application secrets
-zwrm sftp       Transfer files to/from a running VM via SFTP
-zwrm share      Share an app with the organization
-zwrm skills     Manage the skill library (validated bundles agents can enable)
-zwrm ssh        SSH into a running VM or run a remote command on it
-zwrm status     Show application and machine status
-zwrm tasks      See and cancel the tasks agents asked other agents for
-zwrm templates  Manage agent templates
-zwrm transfer   Move an app to another organization
-zwrm triggers   Manage inbound triggers (external events → agent runs)
-zwrm unshare    Take a shared app back private
-zwrm volumes    Manage persistent volumes
+zwrm admin       Admin operations for the control plane
+zwrm agent       Manage agents and their workspaces
+zwrm apps        Who can open your apps
+zwrm audit       Check an exported audit log
+zwrm auth        Manage authentication
+zwrm connectors  Call this chat's or run's connectors from a script on the agent's computer
+zwrm credits     Prepaid credits: balance, history, usage
+zwrm deploy      Deploy an application
+zwrm destroy     Destroy machines or entire application
+zwrm files       Hand files to connector tools, and save files they return
+zwrm host        Manage hosts in the cluster
+zwrm init        Initialize a new zwrm.toml configuration
+zwrm keys        Manage your own keys and subscriptions
+zwrm logs        View VM console logs
+zwrm mcp         Run an MCP server exposing autonomous agent runs (stdio)
+zwrm org         Manage organizations and org resources
+zwrm postgres    Manage PostgreSQL databases
+zwrm privacy     Find, export or erase what an organization holds about one person (org owners and admins)
+zwrm routes      Manage application routes
+zwrm safety      Pause and resume agents, connectors, members and tokens (org owners and admins)
+zwrm scale       Scale application to desired number of machines
+zwrm schedules   Manage scheduled agent runs (cron → agent runs)
+zwrm secrets     Manage application secrets
+zwrm sftp        Transfer files to/from a running VM via SFTP
+zwrm share       Share an app with the organization
+zwrm skills      Manage the skill library (validated bundles agents can enable)
+zwrm ssh         SSH into a running VM or run a remote command on it
+zwrm status      Show application and machine status
+zwrm tasks       See and cancel the tasks agents asked other agents for
+zwrm templates   Manage agent templates
+zwrm transfer    Move an app to another organization
+zwrm triggers    Manage inbound triggers (external events → agent runs)
+zwrm unshare     Take a shared app back private
+zwrm volumes     Manage persistent volumes
 ```
 
 ## Global flags
