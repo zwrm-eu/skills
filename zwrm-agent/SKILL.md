@@ -312,9 +312,10 @@ zwrm agent tools set <agent> <integration> — Set what an agent may use of an i
 
 zwrm agent unshare <agent> — Take a shared agent back private
 
-zwrm agent update <instance-or-id> — Update an agent's name, avatar, runtime and defaults (size, model, effort, instructions, budget, TTL, scopes)
+zwrm agent update <instance-or-id> — Update an agent's name, avatar, runtime and defaults (size, model, effort, instructions, budget, TTL, snapshot window, scopes)
       --allowed-scopes strings   Boot-token capabilities (comma-separated resource:action, e.g. apps:read,deploy,secrets:read,secrets:write,postgres:read,postgres:write,postgres:connect,volumes:read,volumes:write,routes:write,logs:read,skills:read,skills:write,memories:read,memories:write,schedules:read,schedules:write,agents:read,agents:write,triggers:read,triggers:write,tasks:read,tasks:write,mcp:read,mcp:write,connectors:read,connectors:write,sessions:shell,ssh,scale,destroy,identity,embeddings,knowledge:read,knowledge:write); empty resets to default, which excludes the opt-in sessions:shell, postgres:connect, destroy, embeddings, knowledge:read and knowledge:write
       --avatar string            Bird avatar: zwrm, woodpecker, eagle, owl, toucan, cardinal, hummingbird, duck, parrot, heron; "" lets the client pick
+      --cold-after string        How long a paused chat keeps its snapshot for a fast resume, e.g. 12h (1h to 48h); "default" or 0 uses the platform's setting
       --daily-budget float       Daily spend cap in USD (0 = unlimited)
       --description string       What to ask this agent for, read by other agents (up to 400 characters; "" clears it)
       --disable-boot-token       Remove the boot token: revokes a live token now and mints no in-VM zwrm credential at later boots; --disable-boot-token=false restores it
