@@ -10,7 +10,7 @@ allowed-tools:
 
 Deploy and manage lightweight Firecracker microVMs: apps, managed Postgres, persistent volumes, secrets, coding agents, and an MCP gateway — all through one CLI.
 
-Generated from zwrm `v0.42.27`. `zwrm <command> --help` is always authoritative.
+Generated from zwrm `v0.42.28`. `zwrm <command> --help` is always authoritative.
 
 ## Prerequisites
 
