@@ -92,7 +92,15 @@ zwrm mcp                                   # stdio MCP server exposing agent run
 ## Command reference
 
 ```text
-zwrm mcp — Run an MCP server exposing autonomous agent runs (stdio)
+zwrm mcp — Run an MCP server over stdio or manage servers, upstreams and grants
+
+zwrm mcp agent-connectors — List agent connections in the workspace
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm mcp callback-url — Show the callback URL for OAuth configuration
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm mcp connect <upstream> — Connect your account (or an agent's) to a per-user OAuth upstream
       --agent string   Authorize this agent (id or instance) instead of yourself
@@ -100,9 +108,24 @@ zwrm mcp connect <upstream> — Connect your account (or an agent's) to a per-us
 zwrm mcp disconnect <upstream> — Disconnect your account (or an agent's) from a per-user OAuth upstream
       --agent string   Disconnect this agent (id or instance) instead of yourself
 
+zwrm mcp discover-scopes — Discover a server's OAuth scopes
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --url string          url
+
+zwrm mcp grants — List grants across upstreams
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm mcp install <server> — Print client config to connect to a virtual server
       --all             Print config for every supported client
       --client string   Target client (default claude-code)
+
+zwrm mcp registry — Browse the MCP server registry
+      --cursor string       cursor
+      --json                Print compact JSON for scripts
+      --limit string        limit
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm mcp server — Manage virtual MCP servers (curated tool compositions)
 
@@ -151,6 +174,10 @@ zwrm mcp upstream agent-credentials <name> — Set the app credentials an agent 
       --scope string           Scope to request (optional)
       --token-url string       The OAuth token URL (Front: the AI agent's OAuth URL)
 
+zwrm mcp upstream flow <name> <state> — Check an OAuth grant flow
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm mcp upstream grants <name> — List connected accounts on a per-user OAuth upstream
 
 zwrm mcp upstream list — List registered upstreams
@@ -159,6 +186,10 @@ zwrm mcp upstream rm <name> — Remove an upstream
       --force   Remove even when virtual servers reference this upstream
 
 zwrm mcp upstream share <name> — Share the upstream with the organization
+
+zwrm mcp upstream show <name> — Inspect one upstream
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm mcp upstream sync <name> — Re-sync an upstream's tool catalog
 
@@ -169,6 +200,31 @@ zwrm mcp upstream unshare <name> — Take the upstream back private
 zwrm mcp upstream update <name> — Change an upstream's settings
       --calls-per-minute int     most tool calls a minute it takes, the whole organization together; 0 for the default
       --identity-policy string   user, user_then_agent, or agent
+
+zwrm mcp wordpress — Manage wordpress
+
+zwrm mcp wordpress add <name> — Connect a WordPress site. Supply credentials through --data -
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --name string         name
+      --param stringArray   API query parameter key=value (repeatable)
+      --site-id string      site id
+      --site-url string     site url
+
+zwrm mcp wordpress list <name> — List WordPress sites for an upstream
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm mcp wordpress remove <name> <id> — Remove a WordPress site
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm mcp wordpress update <name> <id> — Rename a WordPress site
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --name string         name
+      --param stringArray   API query parameter key=value (repeatable)
 ```
 
 ## Tips

@@ -70,6 +70,10 @@ zwrm postgres backup enable <name> — Enable WAL archiving for a database
 
 zwrm postgres backup list <name> — List backups for a database
 
+zwrm postgres backup show <backup-id> — Show backup status
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm postgres connect <name> — Get connection info for a PostgreSQL database
       --direct   Return the raw Postgres connection (:5432), bypassing the pooler
 
@@ -105,6 +109,10 @@ zwrm postgres rotate-password <name> — Give a PostgreSQL database a new passwo
 zwrm postgres scale <name> <count> — Scale PostgreSQL read replicas
 
 zwrm postgres share <name> — Share a PostgreSQL database with the organization
+
+zwrm postgres show <postgres-id> — Show a database by ID
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm postgres start <name> — Start a stopped PostgreSQL database
 

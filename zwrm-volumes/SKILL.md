@@ -66,6 +66,10 @@ zwrm volumes restore <volume-name> — Restore a volume from a snapshot
       --app-id string     Application ID
       --snapshot string   Specific snapshot ID (default: latest)
 
+zwrm volumes show <volume-id> — Inspect a volume
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm volumes snapshot — Manage volume snapshots
 
 zwrm volumes snapshot create <volume-name> — Create a snapshot of a volume
@@ -85,6 +89,10 @@ zwrm volumes snapshot enable <volume-name> — Enable automatic snapshots for a 
 zwrm volumes snapshot list <volume-name> — List snapshots for a volume
       --app string      Application name
       --app-id string   Application ID
+
+zwrm volumes snapshot show <snapshot-id> — Inspect a volume snapshot
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 ```
 
 ## Tips

@@ -142,7 +142,11 @@ zwrm routes delete <route-id> — Delete a route
 zwrm routes list — List routes for an application
       --app string   Application name (default: from zwrm.toml)
 
-zwrm apps — Who can open your apps
+zwrm routes show <route-id> — Show a route
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm apps — List, launch and inspect apps and manage access
 
 zwrm apps access [app] — Show or change who can open an app
       --members               ask everyone to sign in (the default for new apps)
@@ -151,6 +155,31 @@ zwrm apps access [app] — Show or change who can open an app
       --open-to strings       members of your workspace (email or user id) who may also open your private app (replaces the list)
       --public                let anyone with the link open it
       --public-path strings   a path anyone may reach on a signed-in app, e.g. /webhooks/* (replaces the list)
+
+zwrm apps decide <app-id> — Respond to a pending access request
+      --data string           JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --decision string       approve or decline
+      --json                  Print compact JSON for scripts
+      --param stringArray     API query parameter key=value (repeatable)
+      --requested-at string   Timestamp from apps access
+      --yes                   Confirm this change
+
+zwrm apps deploy-secrets <app-id> — Roll out staged application secrets
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm apps guests <app-id> — Replace the guest email list
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --emails strings      emails (comma-separated)
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm apps health <app-id> — Inspect application health
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm apps keys — Machines' keys to an app
 
@@ -162,7 +191,33 @@ zwrm apps keys list [app] — List an app's keys
 
 zwrm apps keys revoke <app> <key-id> — Revoke a key
 
+zwrm apps launch [app] — Open an app route in your browser or print its URL
+      --hostname string   Choose a route when the app has several
+      --json              Print the URL as JSON without opening a browser
+      --print             Print the URL without opening a browser
+
+zwrm apps list — List accessible applications
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm apps metrics <app-id> — Show machine metrics for an application
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm apps pass [app] — Print a 15-minute pass to call an app that asks visitors to sign in
+
+zwrm apps password — Manage password
+
+zwrm apps password clear <app-id> — Remove the guest password
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm apps password set <app-id> — Set a guest password from a JSON object with password on stdin or in a file
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
 ```
 
 ## Tips

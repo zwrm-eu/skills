@@ -108,17 +108,60 @@ Change a trigger with `update`. A recreated trigger gets a new hook URL and secr
 ```text
 zwrm agent — Manage agents and their workspaces
 
+zwrm agent activity — Show recent agent activity
+      --hours string        hours
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent budget [instance] — Show or set an agent's daily spend/run caps
       --daily-usd float   Daily spend cap in USD (0 = unlimited)
       --max-runs int      Daily run-count cap (0 = unlimited)
 
-zwrm agent chat — Share a chat with the organization or chosen members, take it back, or export it
+zwrm agent chat — Find, share, organise and export chats
 
 zwrm agent chat account <agent> <chat> <connection> <speaker|owner|agent> — Choose whose account a shared chat's calls to a connection use
 
 zwrm agent chat export <agent> <chat>... — Save chats as Markdown or JSON, several as a zip
       --format string   md or json (default "md")
   -o, --output string   file to write, - for the terminal (default: the chat's name)
+
+zwrm agent chat knowledge — Choose the knowledge bases available in a chat
+
+zwrm agent chat knowledge attach <agent-id> <workspace-ref> <kb> — Select a knowledge base for a chat
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent chat knowledge detach <agent-id> <workspace-ref> <kb> — Remove a knowledge base from a chat
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent chat knowledge list <agent-id> <workspace-ref> — Show the knowledge selected for a chat
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent chat list — List chats across agents
+      --agent string           agent
+      --cursor string          cursor
+      --json                   Print compact JSON for scripts
+      --limit string           limit
+      --param stringArray      API query parameter key=value (repeatable)
+      --scope string           scope
+      --updated-since string   updated since
+
+zwrm agent chat project <workspace-id> — Assign a project. Send a null project_id in --data to remove it
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --project-id string   project id
+
+zwrm agent chat search — Find matching conversations
+      --agent string        agent
+      --json                Print compact JSON for scripts
+      --limit string        limit
+      --param stringArray   API query parameter key=value (repeatable)
+      --q string            Search text
 
 zwrm agent chat share <agent> <chat> — Share a chat (its key or workspace id) with the organization, or with chosen members or groups
       --group stringArray   Share with whoever is in this group (name or id; repeatable), instead of the whole organization
@@ -161,8 +204,17 @@ zwrm agent create [handle] — Create an agent definition without booting a VM
       --template string          Agent template (name, ID or github.com/user/repo)
       --timezone string          With --preset: IANA time zone the routines' times are in (default Europe/Berlin)
 
+zwrm agent deep-research <agent-id> — Show deep research availability
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent delete [instance] — Delete an agent entirely (VM, volume, and record)
   -f, --force   Skip confirmation prompt
+
+zwrm agent delete-volume <agent-id> — Delete an agent's persistent volume
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
 
 zwrm agent destroy [instance] — Destroy a running agent VM (preserves volume)
 
@@ -178,10 +230,19 @@ zwrm agent egress set [instance] — Replace an agent's own network policy
       --block-cidr stringArray   Blocked IP address or CIDR (repeatable)
       --mode string              deny_all (allow list) or allow_all (block list)
 
-zwrm agent files — Browse and remove files in an agent workspace
+zwrm agent files — Browse, transfer and remove files in an agent workspace
       --workspace string   Workspace id or key (default "default")
 
+zwrm agent files get <agent-id> <path> — Download a file from the workspace
+  -o, --output string       New local file, or - for stdout
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent files ls <instance> [path] — List a workspace directory
+
+zwrm agent files put <agent-id> <path> — Upload a local file into the workspace
+      --file string         Local file to upload, or - for stdin
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm agent files rm <instance> <path> — Remove a workspace file
   -r, --recursive   Remove a directory and its contents
@@ -197,6 +258,22 @@ zwrm agent instructions restore <agent> <version> — Use an earlier version's t
 
 zwrm agent instructions show <agent> <version> — Print one version
 
+zwrm agent knowledge — Choose the knowledge bases available to an agent
+
+zwrm agent knowledge attach <agent-id> <kb> — Give an agent access to a knowledge base
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent knowledge detach <agent-id> <kb> — Detach a knowledge base from an agent
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent knowledge list <agent-id> — List knowledge bases assigned to an agent
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent list — List agents across all organizations
 
 zwrm agent logs [instance] — Show activity logs for an agent
@@ -211,6 +288,29 @@ zwrm agent mail access <agent> — Show or set who can email an agent, and whom 
       --contacts strings        Replace the contacts: domains and addresses, comma-separated
       --contacts-level string   Your contacts: off, read or read_write
       --mailbox string          Only this mailbox: gmail or outlook
+
+zwrm agent mail google — Manage google
+
+zwrm agent mail google create <agent-id> — Create an agent mailbox
+      --contacts strings    contacts (comma-separated)
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent mail google delete <agent-id> — Remove an agent mailbox
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent mail google show <agent-id> — Inspect a Google mailbox
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent mail google update <agent-id> — Change mailbox access and contacts
+      --contacts strings    contacts (comma-separated)
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm agent memory — Curate an agent's durable memory entries
       --mine           Act on your own memories on the agent
@@ -283,6 +383,113 @@ zwrm agent secrets set <name> [value] — Set a secret for an agent
 zwrm agent secrets unset <name> — Remove a secret from an agent
       --instance string   Agent instance name (default "default")
 
+zwrm agent sessions — Start sessions, send messages, follow events and respond to permission requests
+
+zwrm agent sessions citations <agent-id> <session-id> — Resolve session citations
+      --json                Print compact JSON for scripts
+      --n string            Comma-separated citation numbers
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions command <agent-id> <session-id> — Invoke a session command
+      --arguments string    arguments
+      --command string      command
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --model string        model
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions commands <agent-id> <session-id> — List available session commands
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions compact <agent-id> <session-id> — Compact a conversation
+      --data string           JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --instructions string   instructions
+      --json                  Print compact JSON for scripts
+      --param stringArray     API query parameter key=value (repeatable)
+
+zwrm agent sessions create <agent-id> — Start or resume an interactive session
+      --append-system-prompt string   append system prompt
+      --cwd string                    cwd
+      --data string                   JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --effort string                 effort
+      --fresh                         fresh
+      --json                          Print compact JSON for scripts
+      --model string                  model
+      --notify                        notify
+      --param stringArray             API query parameter key=value (repeatable)
+      --permission-mode string        permission mode
+      --resume-session-id string      resume session id
+      --session-key string            session key
+      --visibility string             visibility
+
+zwrm agent sessions end <agent-id> <session-id> — End an interactive session
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent sessions events <agent-id> <session-id> — Read the timeline or follow live events
+      --after-seq string    after seq
+      --before-seq string   before seq
+      --follow              Follow the live event stream (SSE)
+      --json                Print compact JSON for scripts
+      --last-turns string   last turns
+      --lean                lean
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions interrupt <agent-id> <session-id> — Interrupt the current turn
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions list <agent-id> — List interactive agent sessions
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --scope string        scope
+
+zwrm agent sessions mode <agent-id> <session-id> — Change the permission mode
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --mode string         mode
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions model <agent-id> <session-id> — Change the model or effort
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --effort string       effort
+      --json                Print compact JSON for scripts
+      --model string        model
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions permission <agent-id> <session-id> <request-id> — Answer a permission request
+      --always              always
+      --behavior string     allow or deny
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --message string      message
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions send <agent-id> <session-id> — Send a message, optionally with attachments in --data
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --deep-research       deep research
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --text string         text
+
+zwrm agent sessions shell <agent-id> <session-id> — Run a command in the session workspace
+      --command string      command
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions show <agent-id> <session-id> — Inspect a session
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent sessions todos <agent-id> <session-id> — Show session tasks
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent share <agent> — Share an agent with the organization, or with chosen members or groups
       --group stringArray   Share with whoever is in this group (name or id; repeatable), instead of the whole organization
       --with strings        Share with only these members (email or user id), instead of the whole organization
@@ -298,6 +505,10 @@ zwrm agent skills enable <agent> <skill> — Toggle a skill for an agent (live-s
 zwrm agent skills list <agent> — List the agent's skill states
 
 zwrm agent ssh <agent-ref> — Open a raw shell in an agent's workspace VM
+
+zwrm agent templates — Browse the agent template gallery
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm agent tools — Choose an agent's tools per integration, and which ask first
 
@@ -332,6 +543,10 @@ zwrm agent update <instance-or-id> — Update an agent's name, avatar, runtime a
       --workspace-ttl duration   Keyed-workspace TTL, e.g. 168h (default 7 days; 0 = never expire)
       --yes                      With --runtime, switch without asking
 
+zwrm agent visitor-tools <agent-id> — List tools available for visitors
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent visitors <agent> — Show or set whether people outside your organization can talk to an agent
       --close                Close it: conversations going on end
       --daily-budget float   What the agent may spend a day in USD, for visitors and your own chats together
@@ -339,7 +554,72 @@ zwrm agent visitors <agent> — Show or set whether people outside your organiza
       --open                 Open the agent to visitors
       --tools strings        The only tools the agent has (comma-separated; replaces the list)
 
+zwrm agent voice — Inspect voice settings and try a voice sample
+
+zwrm agent voice preview <agent-id> — Generate a billed voice sample as base64 WAV
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --locale string       locale
+      --param stringArray   API query parameter key=value (repeatable)
+      --voice-id string     voice id
+
+zwrm agent voice set <agent-id> — Replace the agent's voice settings
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --enabled             enabled
+      --json                Print compact JSON for scripts
+      --locale string       locale
+      --param stringArray   API query parameter key=value (repeatable)
+      --voice-id string     voice id
+
+zwrm agent voice show <agent-id> — Show voice settings and the available catalogue
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent workspaces — Inspect, warm and manage an agent's workspaces
+
+zwrm agent workspaces delete <agent-id> <workspace-id> — Delete a workspace
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent workspaces list <agent-id> — List an agent's workspaces
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --scope string        mine or org
+
+zwrm agent workspaces show <agent-id> <workspace-ref> — Inspect a workspace by ID or key
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent workspaces update <agent-id> <workspace-ref> — Update sharing or metadata for a workspace
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --groups strings      groups (comma-separated)
+      --json                Print compact JSON for scripts
+      --members strings     members (comma-separated)
+      --owner-knowledge     owner knowledge
+      --owner-memories      owner memories
+      --owner-skills        owner skills
+      --param stringArray   API query parameter key=value (repeatable)
+      --use-my-sign-ins     use my sign ins
+      --visibility string   visibility
+
+zwrm agent workspaces warm <agent-id> — Warm a workspace before a session
+      --data string          JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --hold-seconds int     hold seconds
+      --json                 Print compact JSON for scripts
+      --param stringArray    API query parameter key=value (repeatable)
+      --session-key string   session key
+      --visibility string    visibility
+
 zwrm schedules — Manage scheduled agent runs (cron → agent runs)
+
+zwrm schedules activity — Show automation activity in a time range
+      --bucket string       bucket
+      --from string         RFC3339 start
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --to string           RFC3339 end
+      --tz string           tz
 
 zwrm schedules create <name> — Create a scheduled run
       --agent string           Agent to run (id or name) — required
@@ -458,6 +738,10 @@ zwrm templates delete <name> — Delete a template
 zwrm templates list — List available agent templates
 
 zwrm templates rebuild <name> — Build a template's image again
+
+zwrm templates show <id> — Read a template
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 ```
 
 ## Tips
