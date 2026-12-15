@@ -469,12 +469,13 @@ zwrm agent sessions permission <agent-id> <session-id> <request-id> — Answer a
       --message string      message
       --param stringArray   API query parameter key=value (repeatable)
 
-zwrm agent sessions send <agent-id> <session-id> — Send a message, optionally with attachments in --data
+zwrm agent sessions send <agent-id> <session-id> — Send a message using your local time zone, optionally with attachments in --data
       --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
       --deep-research       deep research
       --json                Print compact JSON for scripts
       --param stringArray   API query parameter key=value (repeatable)
       --text string         text
+      --time-zone string    time zone
 
 zwrm agent sessions shell <agent-id> <session-id> — Run a command in the session workspace
       --command string      command
