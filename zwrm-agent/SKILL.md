@@ -113,6 +113,21 @@ zwrm agent activity — Show recent agent activity
       --json                Print compact JSON for scripts
       --param stringArray   API query parameter key=value (repeatable)
 
+zwrm agent asana — Manage asana
+
+zwrm agent asana delete <agent-id> — End an agent's sign-in to its Asana user
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent asana list — List the agents that are Asana users
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
+zwrm agent asana show <agent-id> — Show the Asana user an agent is
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent budget [instance] — Show or set an agent's daily spend/run caps
       --daily-usd float   Daily spend cap in USD (0 = unlimited)
       --max-runs int      Daily run-count cap (0 = unlimited)
