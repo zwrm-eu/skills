@@ -10,7 +10,7 @@ allowed-tools:
 
 Deploy and manage lightweight Firecracker microVMs: apps, managed Postgres, persistent volumes, secrets, coding agents, and an MCP gateway — all through one CLI.
 
-Generated from zwrm `v0.44.7`. `zwrm <command> --help` is always authoritative.
+Generated from zwrm `v0.45.0`. `zwrm <command> --help` is always authoritative.
 
 ## Prerequisites
 
@@ -64,6 +64,7 @@ zwrm postgres      Manage PostgreSQL databases
 zwrm privacy       Manage personal data requests, retention rules and legal holds
 zwrm projects      Organise chats into projects and manage sharing
 zwrm prompts       Save, share and edit prompts
+zwrm rebuild       Build an app again from its last deploy and roll it out
 zwrm routes        Manage application routes
 zwrm safety        Manage policies, masking, credentials, alerts and pauses
 zwrm scale         Scale application to desired number of machines
