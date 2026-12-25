@@ -536,6 +536,7 @@ zwrm agent tools set <agent> <integration> — Set what an agent may use of an i
       --all                 Every tool the integration has
       --ask-first strings   Tools that wait for a person's approval, comma-separated
       --tools strings       Tool names, comma-separated
+      --used-alone          Use this key for autonomous work too
 
 zwrm agent unshare <agent> — Take a shared agent back private
 

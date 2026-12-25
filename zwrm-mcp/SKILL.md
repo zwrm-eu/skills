@@ -153,18 +153,20 @@ zwrm mcp server unshare <name> — Take the server back private
 zwrm mcp upstream — Manage the org's registered upstream MCP servers
 
 zwrm mcp upstream add <name> <url> — Register an upstream MCP server
-      --allow-private                Allow private/internal addresses (host-admin only)
-      --bearer-token string          Bearer token sent to the upstream
-      --header stringArray           Custom auth header "Name: value" (repeatable)
-      --identity-policy string       Whose account a member's agent chat uses with --oauth: user (default), user_then_agent, or agent (your own connection, or the operator role)
-      --oauth                        Per-user OAuth sign-in (each member connects their own account)
-      --oauth-client-id string       OAuth client ID (client_credentials flow, or a pre-registered app with --oauth)
-      --oauth-client-secret string   OAuth client secret (client_credentials flow, or a pre-registered app with --oauth)
-      --oauth-issuer string          Pin the authorization server for --oauth (e.g. https://login.microsoftonline.com/<tenant>/v2.0); requires --oauth-client-id
-      --oauth-scope string           Optional space-separated OAuth scopes
-      --oauth-token-url string       OAuth token endpoint URL (client_credentials flow)
-      --share                        Share it with the organization at once (default: private to you)
-      --transport string             Upstream transport: streamable-http (default) or sse
+      --allow-private                 Allow private/internal addresses (host-admin only)
+      --bearer-password string        Name of a stored password to send as the bearer token
+      --bearer-token string           Bearer token sent to the upstream
+      --header stringArray            Custom auth header "Name: value" (repeatable)
+      --header-password stringArray   Header with a stored password as its value, "Name=password" (repeatable)
+      --identity-policy string        Whose account a member's agent chat uses with --oauth: user (default), user_then_agent, or agent (your own connection, or the operator role)
+      --oauth                         Per-user OAuth sign-in (each member connects their own account)
+      --oauth-client-id string        OAuth client ID (client_credentials flow, or a pre-registered app with --oauth)
+      --oauth-client-secret string    OAuth client secret (client_credentials flow, or a pre-registered app with --oauth)
+      --oauth-issuer string           Pin the authorization server for --oauth (e.g. https://login.microsoftonline.com/<tenant>/v2.0); requires --oauth-client-id
+      --oauth-scope string            Optional space-separated OAuth scopes
+      --oauth-token-url string        OAuth token endpoint URL (client_credentials flow)
+      --share                         Share it with the organization at once (default: private to you)
+      --transport string              Upstream transport: streamable-http (default) or sse
 
 zwrm mcp upstream agent-credentials <name> — Set the app credentials an agent acts as on a per-user OAuth upstream
       --agent string           The agent (id or name) whose own account they are
