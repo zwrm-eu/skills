@@ -10,7 +10,7 @@ allowed-tools:
 
 Deploy and manage lightweight Firecracker microVMs: apps, managed Postgres, persistent volumes, secrets, coding agents, and an MCP gateway — all through one CLI.
 
-Generated from zwrm `v0.45.8`. `zwrm <command> --help` is always authoritative.
+Generated from zwrm `v0.45.9`. `zwrm <command> --help` is always authoritative.
 
 ## Prerequisites
 
@@ -488,4 +488,4 @@ API tokens can be capability-scoped (`zwrm auth tokens create --scopes apps:read
 
 ## Operator commands
 
-`zwrm host` (host listing, drain/undrain for maintenance) and `zwrm admin` (control-plane backups, secrets-keyring rotation) are cluster-operator commands. They require host-admin access and are not needed for normal app work; see `zwrm host --help` and `zwrm admin --help`.
+`zwrm host` (host listing, drain/undrain for maintenance) and `zwrm admin` (secrets-keyring rotation, credits, migrations) are cluster-operator commands. They require host-admin access and are not needed for normal app work; see `zwrm host --help` and `zwrm admin --help`.
