@@ -291,6 +291,24 @@ zwrm agent knowledge list <agent-id> — List knowledge bases assigned to an age
 
 zwrm agent list — List agents across all organizations
 
+zwrm agent logins — Keep the website logins an agent signs in with
+
+zwrm agent logins create <agent-id> — Give an agent a login for a website. Pass the password as {"password":...} through --data @file or -, so it stays out of your shell history
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --sites strings       Where it may be used (comma-separated)
+      --username string     username
+
+zwrm agent logins delete <agent-id> <login-id> — Delete an agent's login
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent logins list <agent-id> — List the website logins an agent uses. Never their passwords
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+
 zwrm agent logs [instance] — Show activity logs for an agent
       --limit int   Maximum number of log entries (default 50)
 
