@@ -293,7 +293,7 @@ zwrm agent list — List agents across all organizations
 
 zwrm agent logins — Keep the website logins an agent signs in with
 
-zwrm agent logins create <agent-id> — Give an agent a login for a website. Pass the password as {"password":...} through --data @file or -, so it stays out of your shell history
+zwrm agent logins create <agent-id> — Give an agent a login for a website. Pass the password as {"password":...} through --data @file or -, so it stays out of your shell history, or one in a password manager as {"source_id":...,"ref":{"vault":...,"item":...,"field":...}}
       --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
       --json                Print compact JSON for scripts
       --param stringArray   API query parameter key=value (repeatable)
