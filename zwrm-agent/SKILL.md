@@ -293,7 +293,7 @@ zwrm agent list — List agents across all organizations
 
 zwrm agent logins — Keep the website logins an agent signs in with
 
-zwrm agent logins create <agent-id> — Give an agent a login for a website. Pass the password as {"password":...} through --data @file or -, so it stays out of your shell history, or one in a password manager as {"source_id":...,"ref":{"vault":...,"item":...,"field":...}}
+zwrm agent logins create <agent-id> — Give an agent a login for a website. Pass the password as {"password":...} through --data @file or -, so it stays out of your shell history
       --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
       --json                Print compact JSON for scripts
       --param stringArray   API query parameter key=value (repeatable)
@@ -577,6 +577,24 @@ zwrm agent update <instance-or-id> — Update an agent's name, avatar, runtime a
       --size string              VM size preset (e.g. performance-2x)
       --workspace-ttl duration   Keyed-workspace TTL, e.g. 168h (default 7 days; 0 = never expire)
       --yes                      With --runtime, switch without asking
+
+zwrm agent vaults — Manage vaults
+
+zwrm agent vaults create <agent-id> — Give an agent a vault of a connected password manager, with every login in it
+      --data string         JSON object, @file or - for stdin. Use stdin or a file for secrets
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --source-id string    From passwords sources list
+      --vault string        From passwords sources vaults
+
+zwrm agent vaults delete <agent-id> <vault-id> — Take a vault from an agent
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
+      --yes                 Confirm this change
+
+zwrm agent vaults list <agent-id> — List the password manager vaults an agent signs in to websites with, and the logins in them. Never their passwords
+      --json                Print compact JSON for scripts
+      --param stringArray   API query parameter key=value (repeatable)
 
 zwrm agent visitor-tools <agent-id> — List tools available for visitors
       --json                Print compact JSON for scripts
