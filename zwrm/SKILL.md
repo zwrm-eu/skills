@@ -10,7 +10,7 @@ allowed-tools:
 
 Deploy and manage lightweight Firecracker microVMs: apps, managed Postgres, persistent volumes, secrets, coding agents, and an MCP gateway — all through one CLI.
 
-Generated from zwrm `v0.45.37`. `zwrm <command> --help` is always authoritative.
+Generated from zwrm `v0.46.0`. `zwrm <command> --help` is always authoritative.
 
 ## Prerequisites
 
@@ -383,6 +383,7 @@ zwrm org secrets unset <name> — Remove an organization secret
 zwrm org settings — Manage workspace defaults, model routing and sign-in restrictions
 
 zwrm org settings set — Save workspace settings with PUT
+      --agents-own-work                     agents own work
       --allowed-models strings              allowed models (comma-separated)
       --app-sign-in-methods strings         app sign in methods (comma-separated)
       --audit-retention-days int            audit retention days
@@ -407,6 +408,7 @@ zwrm org settings show — Show defaults, model routing, sign-in rules and works
       --param stringArray   API query parameter key=value (repeatable)
 
 zwrm org settings update — Change settings, including model_routing via --data
+      --agents-own-work                     agents own work
       --allowed-models strings              allowed models (comma-separated)
       --app-sign-in-methods strings         app sign in methods (comma-separated)
       --audit-retention-days int            audit retention days
