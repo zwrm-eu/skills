@@ -262,6 +262,8 @@ zwrm agent files put <agent-id> <path> — Upload a local file into the workspac
 zwrm agent files rm <instance> <path> — Remove a workspace file
   -r, --recursive   Remove a directory and its contents
 
+zwrm agent goals <agent> — What an agent looks after
+
 zwrm agent instructions — See how an agent's instructions changed, and bring an earlier version back
 
 zwrm agent instructions diff <agent> <version> — Show what a version changed
