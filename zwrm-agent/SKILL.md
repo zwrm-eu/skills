@@ -318,6 +318,7 @@ zwrm agent mail — An agent's own email addresses
 
 zwrm agent mail access <agent> — Show or set who can email an agent, and whom it may email
       --anyone string           Anyone else: off, read or read_write
+      --ask-outside             Outlook only: ask a person first before an email goes to anyone outside your company (--ask-outside=false switches it off)
       --clear-contacts          Empty the contacts
       --company string          People in your company: off, read or read_write
       --contacts strings        Replace the contacts: domains and addresses, comma-separated
